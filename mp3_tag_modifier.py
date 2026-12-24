@@ -1,19 +1,12 @@
 ##########################################################
-# MP3 Tag Modifier
-# Mohammad Mahdavi
-# moh.mahdavi.l@gmail.com
-# December 2015
-##########################################################
-
-
-##########################################################
 import os
+import mutagen.id3
 import mutagen.easyid3
 ##########################################################
 
 
 ##########################################################
-MUSIC_FOLDER_PATH = "/mnt/c/Users/mmahdavi/Desktop/Me/Music"    # "/mnt/e/Music"   # "/media/mohammad/08CC2DB1CC2D99C8/Music"   #"D:/Music"   # "/mnt/e/Music"
+MUSIC_FOLDER_PATH = "/mnt/d/Musics"    # "/mnt/e/Music"   # "/media/mohammad/08CC2DB1CC2D99C8/Music"   #"D:/Music"   # "/mnt/e/Music"
 ##########################################################
 
 
@@ -33,11 +26,11 @@ def dfsUpdate(path, artist, album):
 				audio_file = mutagen.File(new_path, easy=True)
 				audio_file.add_tags()
 			audio_file["artist"] = artist
+			audio_file["albumartist"] = artist
 			audio_file["album"] = album
 			audio_file["title"] = ""
 			audio_file["genre"] = ""
 			audio_file["tracknumber"] = ""
-			audio_file["albumartist"] = ""
 			audio_file["date"] = ""
 			audio_file.save()
 ##########################################################
